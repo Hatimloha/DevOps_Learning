@@ -223,7 +223,7 @@ exit
 # Be VERY careful as root.
 ```
 
-## 16. Add access for multiple groups using setfacl
+# 16. Add access for multiple groups using setfacl
 
 # Suppose you want to give access to two groups:
 - developers
@@ -239,7 +239,7 @@ setfacl -m g:testers:rw filename
 getfacl <filename>
 ```
 
-# Example output:
+## Example output:
 ```bash
 # file: filename
 user::rw-
@@ -256,13 +256,13 @@ setfacl -R -m g:developers:rwx /data/shared
 setfacl -R -m g:testers:rwx /data/shared
 ```
 
-# Give new files inherited group permissions
+## Give new files inherited group permissions
 ```bash
 setfacl -d -m g:developers:rwx /data/shared
 setfacl -d -m g:testers:rwx /data/shared
 ```
 
-# Important commands
+## Important commands
 | Command        | Purpose                         |
 |----------------|-------------------------------- |
 | getfacl file   | View ACL permissions            | 
