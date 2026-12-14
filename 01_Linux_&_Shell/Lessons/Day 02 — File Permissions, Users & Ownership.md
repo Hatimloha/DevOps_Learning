@@ -223,7 +223,56 @@ exit
 # Be VERY careful as root.
 ```
 
-## 16. Useful Commands
+## 16. Add access for multiple groups using setfacl
+
+# Suppose you want to give access to two groups:
+- developers
+- testers
+
+```bash
+setfacl -m g:developers:rw filename
+setfacl -m g:testers:rw filename
+```
+
+```bash
+# Verify the permissions
+getfacl <filename>
+```
+
+# Example output:
+```bash
+# file: filename
+user::rw-
+group::r--
+group:developers:rw-
+group:testers:rw-
+mask::rw-
+other::---
+```
+
+# Give multiple groups access to a directory and its existing files
+```bash
+setfacl -R -m g:developers:rwx /data/shared
+setfacl -R -m g:testers:rwx /data/shared
+```
+
+# Give new files inherited group permissions
+```bash
+setfacl -d -m g:developers:rwx /data/shared
+setfacl -d -m g:testers:rwx /data/shared
+```
+
+# Important commands
+| Command        | Purpose                         |
+|----------------|-------------------------------- |
+| getfacl file   | View ACL permissions            | 
+| setfacl -m     | Modify ACL                      |
+| setfacl -x     | Remove a specific ACL entry     |
+| setfacl -b     | Remove all extended ACL entries |
+| ls -l          | View file permissions           |
+
+
+## 17. Useful Commands
 ```bash
 # Check current user
 whoami 
@@ -235,7 +284,7 @@ id
 groups
 ```
 
-## 17. Real World Examples
+## 18. Real World Examples
 Docker Permission Issue
 ```bash
 permission denied while accessing docker.sock
