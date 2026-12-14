@@ -225,7 +225,7 @@ exit
 
 # 16. Add access for multiple groups using setfacl
 
-# Suppose you want to give access to two groups:
+## Suppose you want to give access to two groups:
 - developers
 - testers
 
